@@ -12,6 +12,7 @@
         "@arcote.tech/platform": "^0.4.10",
         "@tailwindcss/vite": "^4.2.1",
         "@turnieje-koszykarskie/auth": "workspace:*",
+        "@turnieje-koszykarskie/team": "workspace:*",
         "@turnieje-koszykarskie/tournament": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -53,11 +54,26 @@
         "react": "^19.0.0",
       },
     },
+    "packages/team": {
+      "name": "@turnieje-koszykarskie/team",
+      "version": "0.0.1",
+      "dependencies": {
+        "@turnieje-koszykarskie/auth": "workspace:*",
+        "lucide-react": "^0.577.0",
+      },
+      "peerDependencies": {
+        "@arcote.tech/arc": "^0.4.10",
+        "@arcote.tech/arc-ds": "^0.4.10",
+        "@arcote.tech/platform": "^0.4.10",
+        "react": "^19.0.0",
+      },
+    },
     "packages/tournament": {
       "name": "@turnieje-koszykarskie/tournament",
       "version": "0.0.1",
       "dependencies": {
         "@turnieje-koszykarskie/auth": "workspace:*",
+        "@turnieje-koszykarskie/team": "workspace:*",
         "lucide-react": "^0.577.0",
       },
       "peerDependencies": {
@@ -432,6 +448,8 @@
     "@tailwindcss/vite": ["@tailwindcss/vite@4.2.2", "", { "dependencies": { "@tailwindcss/node": "4.2.2", "@tailwindcss/oxide": "4.2.2", "tailwindcss": "4.2.2" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-mEiF5HO1QqCLXoNEfXVA1Tzo+cYsrqV7w9Juj2wdUFyW07JRenqMG225MvPwr3ZD9N1bFQj46X7r33iHxLUW0w=="],
 
     "@turnieje-koszykarskie/auth": ["@turnieje-koszykarskie/auth@workspace:packages/auth"],
+
+    "@turnieje-koszykarskie/team": ["@turnieje-koszykarskie/team@workspace:packages/team"],
 
     "@turnieje-koszykarskie/tournament": ["@turnieje-koszykarskie/tournament@workspace:packages/tournament"],
 

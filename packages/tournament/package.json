@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@turnieje-koszykarskie/auth": "workspace:*",
+    "@turnieje-koszykarskie/team": "workspace:*",
     "lucide-react": "^0.577.0"
   },
   "peerDependencies": {

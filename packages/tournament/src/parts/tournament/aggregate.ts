@@ -3,7 +3,6 @@ import { aggregate, string, date, id, number } from "@arcote.tech/arc";
 import { auth } from "@turnieje-koszykarskie/auth";
 
 const { userId } = auth.ids;
-const { userToken } = auth.tokens;
 
 export const tournamentId = id("tournament");
 
@@ -108,10 +107,7 @@ export const Tournament = aggregate("tournament", tournamentId, {
       }),
   )
 
-  .protectBy(userToken, () => ({}))
   .clientQuery("getAll", async (ctx) => ctx.$query.find({}))
   .clientQuery("get", async (ctx, params: { _id: string }) =>
     ctx.$query.findOne({ _id: params._id }),
   );
-
-export { userToken };

@@ -28,6 +28,7 @@
     "@arcote.tech/arc-react": "^0.4.10",
     "@arcote.tech/platform": "^0.4.10",
     "@turnieje-koszykarskie/auth": "workspace:*",
+    "@turnieje-koszykarskie/team": "workspace:*",
     "@turnieje-koszykarskie/tournament": "workspace:*",
     "@tailwindcss/vite": "^4.2.1",
     "class-variance-authority": "^0.7.1",

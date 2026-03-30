@@ -3,7 +3,6 @@ import { Trophy } from "lucide-react";
 import { lazy } from "react";
 import { tournamentContext } from "./context";
 import { tournamentId } from "./parts/tournament/aggregate";
-import { registrationId } from "./parts/registration/aggregate";
 import { matchId } from "./parts/match/aggregate";
 import { Logo } from "./fragments/logo";
 import { MainNav } from "./fragments/main-nav";
@@ -33,7 +32,7 @@ export const tournament = module("tournament")
     slot("toolbar-right", UserMenu),
   ])
   .build({
-    ids: { tournamentId, registrationId, matchId },
+    ids: { tournamentId, matchId },
   });
 
 export type TournamentModule = typeof tournament;

@@ -1,21 +1,25 @@
 import { useState } from "react";
 import { Trans, useArcParams, useArcNavigate } from "@arcote.tech/platform";
-import { Box, Button, Badge, Input, Separator } from "@arcote.tech/arc-ds";
-import { Settings, UserPlus } from "lucide-react";
+import { Box, Button, Badge, Separator } from "@arcote.tech/arc-ds";
+import { Settings } from "lucide-react";
 import { useTournamentScope } from "../context";
+import { useTeamScope } from "@turnieje-koszykarskie/team";
+
 export default function TournamentDetailPage() {
   const { id } = useArcParams();
   const navigate = useArcNavigate();
-  const scope = useTournamentScope();
+  const tournamentScope = useTournamentScope();
+  const teamScope = useTeamScope();
 
-  const [tournament, loading] = scope.useQuery().tournament.get({ _id: id! });
-  const [registrations] = scope.useQuery().registration.getByTournament({ tournamentId: id! });
-  const [matches] = scope.useQuery().match.getByTournament({ tournamentId: id! });
+  const [tournament, loading] = tournamentScope.useQuery().tournament.get({ _id: id! });
+  const [matches] = tournamentScope.useQuery().match.getByTournament({ tournamentId: id! });
+  const [entries] = teamScope.useQuery().tournamentEntry.getByTournament({ tournamentId: id! });
+  const [myTeams] = teamScope.useQuery().teamMember.getMyTeams();
 
-  const commands = scope.useMutation();
+  const teamCommands = teamScope.useMutation();
 
-  const [teamName, setTeamName] = useState("");
-  const [registering, setRegistering] = useState(false);
+  const [selectedTeamId, setSelectedTeamId] = useState("");
+  const [entering, setEntering] = useState(false);
 
   if (loading) {
     return (
@@ -33,17 +37,17 @@ export default function TournamentDetailPage() {
     );
   }
 
-  const isOrganizer = true; // TODO: compare tournament.organizerId with current user
+  const ownerTeams = (myTeams ?? []).filter((m) => m.role === "owner" && m.status === "active");
 
-  const handleRegister = async () => {
-    if (!teamName.trim()) return;
-    setRegistering(true);
-    await commands.registration.register({
+  const handleEnter = async () => {
+    if (!selectedTeamId) return;
+    setEntering(true);
+    await teamCommands.tournamentEntry.enter({
       tournamentId: id!,
-      teamName: teamName.trim(),
+      teamId: selectedTeamId,
     });
-    setTeamName("");
-    setRegistering(false);
+    setSelectedTeamId("");
+    setEntering(false);
   };
 
   return (
@@ -61,39 +65,43 @@ export default function TournamentDetailPage() {
           <Badge variant={tournament.status === "open" ? "default" : "secondary"}>
             {tournament.status}
           </Badge>
-          {isOrganizer && (
-            <Button
-              icon={Settings}
-              variant="ghost"
-              size="sm"
-              onClick={() => navigate(`/tournament/${id}/manage`)}
-            />
-          )}
+          <Button
+            icon={Settings}
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate(`/tournament/${id}/manage`)}
+          />
         </div>
       </div>
 
       <Separator />
 
-      {/* Rejestracja drużyny */}
-      {tournament.status === "open" && (
+      {/* Zapisz drużynę */}
+      {tournament.status === "open" && ownerTeams.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            <Trans>Zapisz swoją drużynę</Trans>
+            <Trans>Zapisz drużynę</Trans>
           </h2>
           <Box className="p-3 flex items-end gap-3">
             <div className="flex-1">
-              <Input
-                placeholder="Nazwa drużyny"
-                value={teamName}
-                onChange={(e) => setTeamName(e.target.value)}
-              />
+              <select
+                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                value={selectedTeamId}
+                onChange={(e) => setSelectedTeamId(e.target.value)}
+              >
+                <option value="">Wybierz drużynę...</option>
+                {ownerTeams.map((t) => (
+                  <option key={t.teamId} value={t.teamId}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
             </div>
             <Button
-              icon={UserPlus}
               label={<Trans>Zapisz</Trans>}
               size="sm"
-              onClick={handleRegister}
-              disabled={registering || !teamName.trim()}
+              onClick={handleEnter}
+              disabled={entering || !selectedTeamId}
             />
           </Box>
         </section>
@@ -104,19 +112,19 @@ export default function TournamentDetailPage() {
       {/* Zgłoszone drużyny */}
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          <Trans>Zgłoszone drużyny</Trans> ({registrations?.length ?? 0})
+          <Trans>Zgłoszone drużyny</Trans> ({entries?.length ?? 0})
         </h2>
-        {(!registrations || registrations.length === 0) ? (
+        {(!entries || entries.length === 0) ? (
           <p className="text-sm text-muted-foreground">
             <Trans>Brak zgłoszonych drużyn</Trans>
           </p>
         ) : (
           <div className="space-y-2">
-            {registrations.map((r) => (
-              <Box key={r._id} className="flex items-center justify-between p-3">
-                <p className="text-sm font-medium">{r.teamName}</p>
-                <Badge variant={r.status === "confirmed" ? "default" : "secondary"}>
-                  {r.status}
+            {entries.map((e) => (
+              <Box key={e._id} className="flex items-center justify-between p-3">
+                <p className="text-sm font-medium">{e.teamId}</p>
+                <Badge variant={e.status === "confirmed" ? "default" : "secondary"}>
+                  {e.status}
                 </Badge>
               </Box>
             ))}

@@ -3,15 +3,18 @@ import { Trans, useArcParams, useArcNavigate } from "@arcote.tech/platform";
 import { Box, Button, Badge, Input, Separator } from "@arcote.tech/arc-ds";
 import { Plus, ArrowLeft } from "lucide-react";
 import { useTournamentScope } from "../context";
+import { useTeamScope } from "@turnieje-koszykarskie/team";
 
 export default function ManageTournamentPage() {
   const { id } = useArcParams();
   const navigate = useArcNavigate();
-  const scope = useTournamentScope();
+  const tournamentScope = useTournamentScope();
+  const teamScope = useTeamScope();
 
-  const [tournament, loading] = scope.useQuery().tournament.get({ _id: id! });
-  const [registrations] = scope.useQuery().registration.getByTournament({ tournamentId: id! });
-  const commands = scope.useMutation();
+  const [tournament, loading] = tournamentScope.useQuery().tournament.get({ _id: id! });
+  const [entries] = teamScope.useQuery().tournamentEntry.getByTournament({ tournamentId: id! });
+  const tournamentCommands = tournamentScope.useMutation();
+  const teamCommands = teamScope.useMutation();
 
   const [homeTeam, setHomeTeam] = useState("");
   const [awayTeam, setAwayTeam] = useState("");
@@ -28,7 +31,7 @@ export default function ManageTournamentPage() {
   const handleCreateMatch = async () => {
     if (!homeTeam.trim() || !awayTeam.trim()) return;
     setCreatingMatch(true);
-    await commands.match.createMatch({
+    await tournamentCommands.match.createMatch({
       tournamentId: id!,
       homeTeam: homeTeam.trim(),
       awayTeam: awayTeam.trim(),
@@ -38,16 +41,16 @@ export default function ManageTournamentPage() {
     setCreatingMatch(false);
   };
 
-  const handleConfirmRegistration = async (registrationId: string) => {
-    await commands.registration.changeStatus({
-      _id: registrationId,
+  const handleConfirm = async (entryId: string) => {
+    await teamCommands.tournamentEntry.changeStatus({
+      _id: entryId,
       status: "confirmed",
     });
   };
 
-  const handleRejectRegistration = async (registrationId: string) => {
-    await commands.registration.changeStatus({
-      _id: registrationId,
+  const handleReject = async (entryId: string) => {
+    await teamCommands.tournamentEntry.changeStatus({
+      _id: entryId,
       status: "rejected",
     });
   };
@@ -68,38 +71,36 @@ export default function ManageTournamentPage() {
 
       <Separator />
 
-      {/* Zarządzanie zgłoszeniami */}
+      {/* Zgłoszenia drużyn */}
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
           <Trans>Zgłoszenia drużyn</Trans>
         </h2>
-        {(!registrations || registrations.length === 0) ? (
+        {(!entries || entries.length === 0) ? (
           <p className="text-sm text-muted-foreground">
             <Trans>Brak zgłoszeń</Trans>
           </p>
         ) : (
           <div className="space-y-2">
-            {registrations.map((r) => (
-              <Box key={r._id} className="flex items-center justify-between p-3">
-                <div>
-                  <p className="text-sm font-medium">{r.teamName}</p>
-                </div>
+            {entries.map((e) => (
+              <Box key={e._id} className="flex items-center justify-between p-3">
+                <p className="text-sm font-medium">{e.teamId}</p>
                 <div className="flex items-center gap-2">
-                  <Badge variant={r.status === "confirmed" ? "default" : "secondary"}>
-                    {r.status}
+                  <Badge variant={e.status === "confirmed" ? "default" : "secondary"}>
+                    {e.status}
                   </Badge>
-                  {r.status === "pending" && (
+                  {e.status === "pending" && (
                     <>
                       <Button
                         label={<Trans>Potwierdź</Trans>}
                         size="xs"
-                        onClick={() => handleConfirmRegistration(r._id)}
+                        onClick={() => handleConfirm(e._id)}
                       />
                       <Button
                         label={<Trans>Odrzuć</Trans>}
                         size="xs"
                         variant="ghost"
-                        onClick={() => handleRejectRegistration(r._id)}
+                        onClick={() => handleReject(e._id)}
                       />
                     </>
                   )}

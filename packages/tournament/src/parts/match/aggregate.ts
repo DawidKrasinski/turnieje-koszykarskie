@@ -1,9 +1,6 @@
 /// <reference path="../../arc.d.ts" />
 import { aggregate, string, date, id, number } from "@arcote.tech/arc";
-import { auth } from "@turnieje-koszykarskie/auth";
 import { tournamentId } from "../tournament/aggregate";
-
-const { userToken } = auth.tokens;
 
 export const matchId = id("match");
 
@@ -98,7 +95,6 @@ export const Match = aggregate("match", matchId, {
       }),
   )
 
-  .protectBy(userToken, () => ({}))
   .clientQuery("getByTournament", async (ctx, params: { tournamentId: string }) =>
     ctx.$query.find({ where: { tournamentId: params.tournamentId } }),
   );

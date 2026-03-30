@@ -1,34 +1,35 @@
 /// <reference path="../../arc.d.ts" />
 import { aggregate, string, date, id } from "@arcote.tech/arc";
 import { auth } from "@turnieje-koszykarskie/auth";
-import { tournamentId } from "../tournament/aggregate";
+import { teamId } from "../team/aggregate";
 
 const { userId } = auth.ids;
-const { userToken } = auth.tokens;
 
-export const registrationId = id("registration");
+export const tournamentEntryId = id("tournamentEntry");
+// Re-export tournamentId type from string for now (tournament module defines the real one)
+const tournamentId = id("tournament");
 
-export const Registration = aggregate("registration", registrationId, {
+export const TournamentEntry = aggregate("tournamentEntry", tournamentEntryId, {
   tournamentId,
-  teamName: string().minLength(1).maxLength(100),
-  captainId: userId,
+  teamId,
+  registeredBy: userId,
   registeredAt: date(),
   status: string(),
 })
   .publicEvent(
-    "teamRegistered",
+    "tournamentEntryCreated",
     {
-      _id: registrationId,
+      _id: tournamentEntryId,
       tournamentId,
-      teamName: string(),
-      captainId: userId,
+      teamId,
+      registeredBy: userId,
     },
     async (ctx, event) => {
       const p = event.payload as any;
       await ctx.set(p._id, {
         tournamentId: p.tournamentId,
-        teamName: p.teamName,
-        captainId: p.captainId,
+        teamId: p.teamId,
+        registeredBy: p.registeredBy,
         registeredAt: event.createdAt,
         status: "pending",
       } as any);
@@ -36,9 +37,9 @@ export const Registration = aggregate("registration", registrationId, {
   )
 
   .publicEvent(
-    "registrationStatusChanged",
+    "tournamentEntryStatusChanged",
     {
-      _id: registrationId,
+      _id: tournamentEntryId,
       status: string(),
     },
     async (ctx, event) => {
@@ -48,24 +49,24 @@ export const Registration = aggregate("registration", registrationId, {
   )
 
   .mutateMethod(
-    "register",
+    "enter",
     {
       params: {
         tournamentId,
-        teamName: string().minLength(1).maxLength(100),
+        teamId,
       },
     },
     ONLY_SERVER &&
       (async (ctx: any, params: any) => {
-        const _id = registrationId.generate();
-        const captainId = ctx.$auth.params.accountId;
-        await ctx.teamRegistered.emit({
+        const _id = tournamentEntryId.generate();
+        const registeredBy = ctx.$auth.params.accountId;
+        await ctx.tournamentEntryCreated.emit({
           _id,
           tournamentId: params.tournamentId,
-          teamName: params.teamName,
-          captainId,
+          teamId: params.teamId,
+          registeredBy,
         });
-        return { registrationId: _id };
+        return { tournamentEntryId: _id };
       }),
   )
 
@@ -73,21 +74,22 @@ export const Registration = aggregate("registration", registrationId, {
     "changeStatus",
     {
       params: {
-        _id: registrationId,
+        _id: tournamentEntryId,
         status: string(),
       },
     },
     ONLY_SERVER &&
       (async (ctx: any, params: any) => {
-        await ctx.registrationStatusChanged.emit({
+        await ctx.tournamentEntryStatusChanged.emit({
           _id: params._id,
           status: params.status,
         });
       }),
   )
 
-  .protectBy(userToken, () => ({}))
   .clientQuery("getByTournament", async (ctx, params: { tournamentId: string }) =>
     ctx.$query.find({ where: { tournamentId: params.tournamentId } }),
   )
-  .clientQuery("getMine", async (ctx) => ctx.$query.find({}));
+  .clientQuery("getByTeam", async (ctx, params: { teamId: string }) =>
+    ctx.$query.find({ where: { teamId: params.teamId } }),
+  );
