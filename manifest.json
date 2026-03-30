@@ -1,0 +1,11 @@
+{
+  "name": "Turnieje Koszykarskie",
+  "short_name": "Turnieje Koszykarskie",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

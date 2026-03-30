@@ -1,0 +1,31 @@
+{
+  "name": "@turnieje-koszykarskie/workspace",
+  "version": "0.0.1",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/server/main/index.js",
+  "browser": "./dist/browser/main/index.js",
+  "types": "./dist/browser/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/browser/index.d.ts",
+      "browser": "./dist/browser/main/index.js",
+      "default": "./dist/server/main/index.js"
+    }
+  },
+  "dependencies": {
+    "@turnieje-koszykarskie/auth": "workspace:*",
+    "lucide-react": "^0.577.0"
+  },
+  "peerDependencies": {
+    "@arcote.tech/arc": "^0.4.10",
+    "@arcote.tech/arc-auth": "^0.4.10",
+    "@arcote.tech/arc-ds": "^0.4.10",
+    "@arcote.tech/arc-workspace": "^0.4.10",
+    "@arcote.tech/platform": "^0.4.10",
+    "react": "^19.0.0"
+  }
+}

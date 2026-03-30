@@ -1,0 +1,136 @@
+/* Basketball Tournament Theme — orange & dark court palette */
+
+:root {
+  --radius: 0.75rem;
+  --background: hsl(30 20% 98%);
+  --foreground: hsl(20 30% 12%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(20 30% 12%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(20 30% 12%);
+  --primary: hsl(24 95% 53%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(30 60% 95%);
+  --secondary-foreground: hsl(20 50% 25%);
+  --muted: hsl(30 30% 95%);
+  --muted-foreground: hsl(20 15% 45%);
+  --accent: hsl(28 80% 93%);
+  --accent-foreground: hsl(20 50% 25%);
+  --destructive: hsl(0 80% 55%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(25 40% 85%);
+  --input: hsl(25 40% 85%);
+  --ring: hsl(24 95% 53%);
+  --chart-1: hsl(24 95% 53%);
+  --chart-2: hsl(36 90% 55%);
+  --chart-3: hsl(12 80% 50%);
+  --chart-4: hsl(45 85% 55%);
+  --chart-5: hsl(0 70% 45%);
+  --sidebar: hsl(30 30% 96%);
+  --sidebar-foreground: hsl(20 30% 12%);
+  --sidebar-primary: hsl(24 95% 53%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(28 80% 93%);
+  --sidebar-accent-foreground: hsl(20 50% 25%);
+  --sidebar-border: hsl(25 40% 85%);
+  --sidebar-ring: hsl(24 95% 53%);
+}
+
+.dark {
+  --background: hsl(20 20% 7%);
+  --foreground: hsl(30 15% 90%);
+  --card: hsl(20 18% 11%);
+  --card-foreground: hsl(30 15% 90%);
+  --popover: hsl(20 18% 11%);
+  --popover-foreground: hsl(30 15% 90%);
+  --primary: hsl(24 95% 53%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(20 20% 16%);
+  --secondary-foreground: hsl(30 15% 90%);
+  --muted: hsl(20 18% 16%);
+  --muted-foreground: hsl(20 12% 50%);
+  --accent: hsl(20 25% 16%);
+  --accent-foreground: hsl(30 15% 90%);
+  --destructive: hsl(0 65% 42%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(20 15% 20%);
+  --input: hsl(20 15% 20%);
+  --ring: hsl(24 90% 50%);
+  --chart-1: hsl(24 90% 60%);
+  --chart-2: hsl(36 85% 60%);
+  --chart-3: hsl(12 75% 58%);
+  --chart-4: hsl(45 80% 60%);
+  --chart-5: hsl(0 65% 55%);
+  --sidebar: hsl(20 18% 9%);
+  --sidebar-foreground: hsl(30 15% 90%);
+  --sidebar-primary: hsl(24 90% 58%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(20 25% 16%);
+  --sidebar-accent-foreground: hsl(30 15% 90%);
+  --sidebar-border: hsl(20 15% 20%);
+  --sidebar-ring: hsl(24 90% 50%);
+}
+
+/* Court-inspired gradient background */
+body {
+  background-color: hsl(30 20% 98%);
+  background-image:
+    linear-gradient(135deg, hsl(30 40% 95%) 0%, hsl(0 0% 100%) 50%, hsl(24 50% 95%) 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: "Inter", sans-serif;
+}
+
+.dark body {
+  background-color: hsl(20 20% 7%);
+  background-image:
+    linear-gradient(
+      135deg,
+      hsl(20 20% 5%) 0%,
+      hsl(20 20% 7%) 50%,
+      hsl(15 18% 9%) 100%
+    );
+}
+
+/* Glassmorphism — applied to Box via DesignSystemProvider */
+.glass {
+  background: hsl(0 0% 100% / 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(25 40% 85% / 0.3);
+  box-shadow:
+    0 4px 6px -1px hsl(25 40% 85% / 0.1),
+    0 10px 15px -3px hsl(25 40% 85% / 0.15);
+}
+.glass:hover {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 10px 15px -3px hsl(25 40% 85% / 0.15),
+    0 20px 25px -5px hsl(25 40% 85% / 0.2);
+}
+.dark .glass {
+  background: hsl(20 18% 11% / 0.6);
+  border-color: hsl(20 15% 20% / 0.4);
+  box-shadow:
+    0 4px 6px -1px hsl(0 0% 0% / 0.2),
+    0 10px 15px -3px hsl(0 0% 0% / 0.3);
+}
+
+.glass:has([data-expanded]) {
+  background: hsl(0 0% 100% / 1);
+  backdrop-filter: none;
+  border-color: hsl(25 40% 85% / 0.4);
+  box-shadow:
+    0 4px 6px -1px hsl(25 40% 85% / 0.15),
+    0 10px 15px -3px hsl(25 40% 85% / 0.2);
+}
+.dark .glass:has([data-expanded]) {
+  background: hsl(20 18% 11% / 1);
+  border-color: hsl(20 15% 20% / 0.5);
+  box-shadow:
+    0 4px 6px -1px hsl(0 0% 0% / 0.3),
+    0 10px 15px -3px hsl(0 0% 0% / 0.4);
+}
