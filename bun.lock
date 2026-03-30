@@ -5,15 +5,14 @@
       "name": "turnieje-koszykarskie",
       "dependencies": {
         "@arcote.tech/arc": "^0.4.10",
-        "@arcote.tech/arc-auth": "^0.4.10",
+        "@arcote.tech/arc-auth": "^0.4.11",
         "@arcote.tech/arc-cli": "^0.4.10",
         "@arcote.tech/arc-ds": "^0.4.10",
         "@arcote.tech/arc-react": "^0.4.10",
-        "@arcote.tech/arc-workspace": "^0.4.10",
         "@arcote.tech/platform": "^0.4.10",
         "@tailwindcss/vite": "^4.2.1",
         "@turnieje-koszykarskie/auth": "workspace:*",
-        "@turnieje-koszykarskie/workspace": "workspace:*",
+        "@turnieje-koszykarskie/tournament": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "framer-motion": "^12.35.2",
@@ -48,14 +47,14 @@
       },
       "peerDependencies": {
         "@arcote.tech/arc": "^0.4.10",
-        "@arcote.tech/arc-auth": "^0.4.10",
+        "@arcote.tech/arc-auth": "^0.4.11",
         "@arcote.tech/arc-ds": "^0.4.10",
         "@arcote.tech/platform": "^0.4.10",
         "react": "^19.0.0",
       },
     },
-    "packages/workspace": {
-      "name": "@turnieje-koszykarskie/workspace",
+    "packages/tournament": {
+      "name": "@turnieje-koszykarskie/tournament",
       "version": "0.0.1",
       "dependencies": {
         "@turnieje-koszykarskie/auth": "workspace:*",
@@ -63,9 +62,7 @@
       },
       "peerDependencies": {
         "@arcote.tech/arc": "^0.4.10",
-        "@arcote.tech/arc-auth": "^0.4.10",
         "@arcote.tech/arc-ds": "^0.4.10",
-        "@arcote.tech/arc-workspace": "^0.4.10",
         "@arcote.tech/platform": "^0.4.10",
         "react": "^19.0.0",
       },
@@ -74,15 +71,13 @@
   "packages": {
     "@arcote.tech/arc": ["@arcote.tech/arc@0.4.10", "", { "dependencies": { "mutative": "^1.0.6", "rxjs": "^7.8.1" }, "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-G6U542edP/RYaF+SCOHZmzAuGHHOKKUwqt+NcNwmhgnGTKq9NIVwcWP2uggY/FFQHiZkh7N3Si7muz2uW8ODjw=="],
 
-    "@arcote.tech/arc-auth": ["@arcote.tech/arc-auth@0.4.10", "", { "peerDependencies": { "@arcote.tech/arc": "^0.4.10", "react": "^18.0.0 || ^19.0.0", "typescript": "^5.0.0" } }, "sha512-UQIQlxTakF1FMrE1CtV4P8WV40C5PFUlh9oPrBrLtWpbWLNDdvvL1P3llV4+b7GREXxQkUs9oK1/b1ULfXdTqg=="],
+    "@arcote.tech/arc-auth": ["@arcote.tech/arc-auth@0.4.11", "", { "peerDependencies": { "@arcote.tech/arc": "^0.4.11", "react": "^18.0.0 || ^19.0.0", "typescript": "^5.0.0" } }, "sha512-8g1zKf+cdGcmIxhFBIgEwIO4L+uVQzus3+jUXsxJnvcKiCDZj3UmuevkKaKIZuZK3IXLkLfbtsIIHMy0McMT3A=="],
 
     "@arcote.tech/arc-cli": ["@arcote.tech/arc-cli@0.4.10", "", { "dependencies": { "chokidar": "^3.5.3", "commander": "^11.1.0", "find-up": "^7.0.0", "glob": "^10.3.10", "listr2": "^8.0.0" }, "peerDependencies": { "typescript": "^5.0.0" }, "bin": { "arc": "dist/index.js" } }, "sha512-Pjb2GcyIpMKSWcQzhFWp+GcESZ2iqetINEl+d68TqL+eCkfes1Cwa417Oq/c/+Edtimj2NF3bAyb4pvb+hTjXw=="],
 
     "@arcote.tech/arc-ds": ["@arcote.tech/arc-ds@0.4.10", "", { "dependencies": { "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "tailwind-merge": "^3.5.0" }, "peerDependencies": { "@arcote.tech/arc": "^0.4.10", "framer-motion": "^12.0.0", "lucide-react": ">=0.400.0", "radix-ui": "^1.0.0", "react": "^18.0.0 || ^19.0.0", "tailwindcss": "^4.0.0", "typescript": "^5.0.0" } }, "sha512-LM4elCPoEI1aISBO9eY5uloqgL42QEVeHx9gUfnxmowA9qYgXjWDt2RD4PsHiiQa56Pa4m6zv4/l5s5+Ha13RQ=="],
 
     "@arcote.tech/arc-react": ["@arcote.tech/arc-react@0.4.10", "", { "peerDependencies": { "@arcote.tech/arc": "^0.4.10", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "typescript": "^5.0.0" } }, "sha512-YELFfGJ7bFHrxYEc0eGbPd4i8caZbtLLUl1MiPtxFrOoubfEWE4GeeJQU4GuOil+s9kVa48bObrSbLvqsOep+Q=="],
-
-    "@arcote.tech/arc-workspace": ["@arcote.tech/arc-workspace@0.4.10", "", { "peerDependencies": { "@arcote.tech/arc": "^0.4.10", "@arcote.tech/arc-auth": "^0.4.10", "typescript": "^5.0.0" } }, "sha512-kI+q9axqg4181X5bqbDNCL8X9j3IX0eVdMhLZkqjAZvn9tpZhCrZcZyX0sY0xmFE0s2gLOci+5wcAQUHjSbsHA=="],
 
     "@arcote.tech/platform": ["@arcote.tech/platform@0.4.10", "", { "dependencies": { "@arcote.tech/arc-ds": "^0.4.10", "@arcote.tech/arc-react": "^0.4.10" }, "peerDependencies": { "@arcote.tech/arc": "^0.4.10", "@lingui/core": "^5.0.0", "@lingui/react": "^5.0.0", "framer-motion": "^12.0.0", "lucide-react": ">=0.400.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "typescript": "^5.0.0" } }, "sha512-gLmWusza755jRegpzHQTeBvW5Uiec+0eqVqAnWmJDptFRlNNxMx0Aibv5LMj8MZEQweS08i5qaxRSHeTDCTRBg=="],
 
@@ -438,7 +433,7 @@
 
     "@turnieje-koszykarskie/auth": ["@turnieje-koszykarskie/auth@workspace:packages/auth"],
 
-    "@turnieje-koszykarskie/workspace": ["@turnieje-koszykarskie/workspace@workspace:packages/workspace"],
+    "@turnieje-koszykarskie/tournament": ["@turnieje-koszykarskie/tournament@workspace:packages/tournament"],
 
     "@types/babel__core": ["@types/babel__core@7.20.5", "", { "dependencies": { "@babel/parser": "^7.20.7", "@babel/types": "^7.20.7", "@types/babel__generator": "*", "@types/babel__template": "*", "@types/babel__traverse": "*" } }, "sha512-qoQprZvz5wQFJwMDqeseRXWv3rqMvhgpbXFfVyWhbx9X47POIA6i/+dXefEmZKoAgOaTdaIgNSMqMIU61yRyzA=="],
 

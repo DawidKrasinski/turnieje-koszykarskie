@@ -21,6 +21,5 @@ export const auth = module("auth")
   });
 
 export type Auth = typeof auth;
-export { token as userToken } from "./context";
 export { useUserScope } from "./scope";
 export const authEnabledProviders: string[] = ["google"];

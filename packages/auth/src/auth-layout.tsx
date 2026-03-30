@@ -1,9 +1,6 @@
 import { Box } from "@arcote.tech/arc-ds";
 import type { ReactNode } from "react";
 
-/**
- * Centered auth layout — glass card with optional heading.
- */
 export function AuthLayout({
   title,
   subtitle,

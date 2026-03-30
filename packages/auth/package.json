@@ -2,9 +2,7 @@
   "name": "@turnieje-koszykarskie/auth",
   "version": "0.0.1",
   "private": true,
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "main": "./dist/server/main/index.js",
   "browser": "./dist/browser/main/index.js",
   "types": "./dist/browser/index.d.ts",
@@ -21,7 +19,7 @@
   },
   "peerDependencies": {
     "@arcote.tech/arc": "^0.4.10",
-    "@arcote.tech/arc-auth": "^0.4.10",
+    "@arcote.tech/arc-auth": "^0.4.11",
     "@arcote.tech/arc-ds": "^0.4.10",
     "@arcote.tech/platform": "^0.4.10",
     "react": "^19.0.0"
