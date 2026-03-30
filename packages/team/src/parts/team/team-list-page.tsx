@@ -4,6 +4,26 @@ import { Plus, Users, Mail } from "lucide-react";
 import { useTeamScope } from "../../context";
 import { useUserScope } from "@turnieje-koszykarskie/auth";
 
+function TeamListItem({ teamId, role }: { teamId: string; role: string }) {
+  const scope = useTeamScope();
+  const navigate = useArcNavigate();
+  const [team] = scope.useQuery().team.get({ _id: teamId });
+
+  return (
+    <Box
+      className="flex items-center justify-between p-4 cursor-pointer hover:bg-muted/50 transition-colors"
+      onClick={() => navigate(`/team/${teamId}`)}
+    >
+      <div>
+        <p className="font-medium">{team?.name ?? "..."}</p>
+      </div>
+      <Badge variant={role === "owner" ? "default" : "secondary"}>
+        {role}
+      </Badge>
+    </Box>
+  );
+}
+
 export default function TeamListPage() {
   const scope = useTeamScope();
   const navigate = useArcNavigate();
@@ -18,6 +38,8 @@ export default function TeamListPage() {
   const handleAccept = async (memberId: string) => {
     await commands.teamMember.acceptInvitation({ _id: memberId });
   };
+
+  const activeMembers = (memberships ?? []).filter((m) => m.status === "active");
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 py-4">
@@ -75,7 +97,7 @@ export default function TeamListPage() {
         </p>
       )}
 
-      {!loading && (!memberships || memberships.length === 0) && (
+      {!loading && activeMembers.length === 0 && (
         <Box className="p-8 text-center">
           <Users className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
           <p className="text-sm text-muted-foreground">
@@ -85,22 +107,9 @@ export default function TeamListPage() {
       )}
 
       <div className="space-y-2">
-        {(memberships ?? [])
-          .filter((m) => m.status === "active")
-          .map((m) => (
-            <Box
-              key={m._id}
-              className="flex items-center justify-between p-4 cursor-pointer hover:bg-muted/50 transition-colors"
-              onClick={() => navigate(`/team/${m.teamId}`)}
-            >
-              <div>
-                <p className="font-medium">{m.name}</p>
-              </div>
-              <Badge variant={m.role === "owner" ? "default" : "secondary"}>
-                {m.role}
-              </Badge>
-            </Box>
-          ))}
+        {activeMembers.map((m) => (
+          <TeamListItem key={m._id} teamId={m.teamId} role={m.role} />
+        ))}
       </div>
     </div>
   );

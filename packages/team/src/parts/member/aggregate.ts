@@ -73,20 +73,23 @@ export const TeamMember = aggregate("teamMember", teamMemberId, {
         teamId,
         name: string().minLength(1).maxLength(100),
         email: string().optional(),
+        role: string().optional(),
       },
     },
     ONLY_SERVER &&
       (async (ctx: any, params: any) => {
         const _id = teamMemberId.generate();
         const hasEmail = !!params.email;
+        const role = params.role || "player";
+        const isOwner = role === "owner";
         await ctx.memberAdded.emit({
           _id,
           teamId: params.teamId,
           name: params.name,
           email: params.email,
-          userId: undefined,
-          role: "player",
-          status: hasEmail ? "invited" : "active",
+          userId: isOwner ? ctx.$auth.params.accountId : undefined,
+          role,
+          status: isOwner ? "active" : hasEmail ? "invited" : "active",
         });
         return { teamMemberId: _id };
       }),

@@ -20,6 +20,12 @@ export default function CreateTeamPage() {
     try {
       const result = await commands.team.create({ name: name.trim() });
       if (result?.teamId) {
+        // Add creator as owner member
+        await commands.teamMember.addMember({
+          teamId: result.teamId,
+          name: name.trim(),
+          role: "owner",
+        });
         navigate(`/team/${result.teamId}`);
       }
     } catch {
